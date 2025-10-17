@@ -1,0 +1,49 @@
+{% extends 'header.html' %}
+    <main>
+        {% block main %}
+        <h1 class="main-title">Смотреть аниме онлайн</h1>
+        
+        <section class="anime-section">
+            <img src="images/image.png" alt="Звездное дитя" class="anime-icon">
+            <div class="anime-content">
+                <h2 class="anime-title">Звездное дитя</h2>
+                <p class="anime-description">
+                    Маленькая девочка, которой было всего двенадцать лет, мечтала добиться такой же славы и успеха, как ее кумир Ай. Она даже воображала, что ее любимый доктор однажды женится на ней.<br>
+                    Схожаюсь, ей так и не довелось увидеть исполнение своей мечты — она скончалась от неизлечимой болезни…
+                </p>
+            </div>
+        </section>
+
+        <hr class="divider">
+
+        <section class="anime-section">
+            <img src="images/moibrack.jpg" alt="Мой счастливый брак" class="anime-icon">
+            <div class="anime-content">
+                <h2 class="anime-title">Мой счастливый брак (2 сезон)</h2>
+                <p class="anime-description">
+                    Мию Саймори на протяжении многих лет преследуют горести и испытания, которые были неотъемлемо частью её жизни. По этой героине полон трудностей, ведь в доме, который должны были бы считать уютным, она не ощущала тепла и любви…
+                </p>
+            </div>
+        </section>
+
+        <hr class="divider">
+
+        <section class="anime-section">
+            <img src="images/fairy.jpg" alt="Фейри Тэйл" class="anime-icon">
+            <div class="anime-content">
+                <h2 class="anime-title">Фейри Тэйл</h2>
+                <p class="anime-description">
+                    История начинается с того, что 17-летняя заклинательница духов Люси Хартфилия сбегает из дома и вступает в гильдию «Хвост Феи», члены которой известны своими разрушительными выходками. В гильдию её приглашает убийца драконов Нацу Драгнил, который путешествует по королевству Фиор в поисках своего приёмного отца, дракона Игнила.
+            </div>
+        </section>
+        <div class="pagination">
+            <button class="page-btn  active">1</button>
+            <button class="page-btn"><a href="main2.html">2</a></button>
+            <button class="page-btn">3</button>
+            <button class="page-btn">4</button>
+            <span class="page-ellipsis">...</span>
+            <button class="page-btn">10</button>
+        </div>
+        {% endblock %}
+    </main>
+
