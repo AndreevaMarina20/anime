@@ -1,5 +1,6 @@
-<link rel="stylesheet" href="style.css">
+{% extends 'header.html' %}
     <main>
+        {% block main %}
         <h1 class="main-title">Смотреть аниме онлайн</h1>
         
         <section class="anime-section">
@@ -35,12 +36,13 @@
             </div>
         </section>
         <div class="pagination">
-            <button class="page-btn"><a href="main.html">1</a></button>
+            <button class="page-btn"><a href="Котоме">1</a></button>
             <button class="page-btn active">2</button>
             <button class="page-btn">3</button>
             <button class="page-btn">4</button>
             <span class="page-ellipsis">...</span>
             <button class="page-btn">10</button>
         </div>
+        {% endblock %}
     </main>
 

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Звездное дитя - Kotome</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Merienda+One&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            line-height: 1.6;
+            padding: 20px;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            border-bottom: 3px solid #5814F9;
+            margin-bottom: 40px;
+            background-color: #151515;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            width: 100%;
+            max-width: 1400px;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ffffff;
+            margin-right: auto;
+            font-family: 'Merienda One', cursive;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: #ffffff;
+            padding: 5px 10px;
+            transition: color 0.3s ease;
+            font-weight: 500;
+            font-style: italic;
+        }
+        
+        nav a:hover {
+            color: #5814F9;
+        }
+        
+        .login-btn {
+            background-color: #000000;
+            color: white;
+            border: 2px solid #5814F9;
+            padding: 8px 20px;
+            cursor: pointer;
+            border-radius: 25px;
+            margin-left: auto;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+        }
+        
+        .login-btn:hover {
+            background-color: #5814F9;
+        }
+
+        /* ANIME PAGE STYLES */
+        .anime-container {
+            background-color: #151515;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 15px 40px rgba(88, 20, 249, 0.2);
+            width: 100%;
+            max-width: 1400px;
+            border: 3px solid #5814F9;
+            margin-top: 20px;
+        }
+
+        .anime-header {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .anime-poster {
+            width: 300px;
+            height: 450px;
+            background-color: #000000;
+            border: 2px solid #5814F9;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666666;
+            font-size: 16px;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .anime-info {
+            flex: 1;
+        }
+
+        .anime-title {
+            font-family: 'Merienda One', cursive;
+            font-size: 48px;
+            color: #ffffff;
+            margin-bottom: 30px;
+        }
+
+        .anime-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .detail-label {
+            font-family: 'Merienda One', cursive;
+            font-size: 18px;
+            color: #5814F9;
+        }
+
+        .detail-value {
+            font-size: 16px;
+            color: #cccccc;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .watch-btn, .favorite-btn {
+            padding: 15px 30px;
+            border: 2px solid #5814F9;
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .watch-btn {
+            background-color: #5814F9;
+            color: white;
+        }
+
+        .favorite-btn {
+            background-color: transparent;
+            color: #5814F9;
+        }
+
+        .watch-btn:hover, .favorite-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(88, 20, 249, 0.3);
+        }
+
+        .description-section {
+            margin: 40px 0;
+        }
+
+        .section-title {
+            font-family: 'Merienda One', cursive;
+            font-size: 28px;
+            color: #5814F9;
+            margin-bottom: 20px;
+        }
+
+        .description-text {
+            font-size: 16px;
+            color: #cccccc;
+            line-height: 1.8;
+        }
+
+        .player-section {
+            margin: 40px 0;
+        }
+
+        .player-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .control-select {
+            background-color: #000000;
+            color: #ffffff;
+            border: 2px solid #5814F9;
+            border-radius: 8px;
+            padding: 10px 15px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+        }
+
+        .next-btn {
+            background-color: #5814F9;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 20px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .video-placeholder {
+            width: 100%;
+            height: 500px;
+            background-color: #000000;
+            border: 2px solid #5814F9;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666666;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">KOTOME</div>
+        <nav>
+            <ul>
+                <li><a href="#">Главная</a></li>
+                <li><a href="#">Каталог</a></li>
+                <li><a href="#">Закладки</a></li>
+            </ul>
+        </nav>
+        <button class="login-btn">Войти</button>
+    </header>
+
+    <main>
+        <div class="anime-container">
+            <div class="anime-header">
+                <div class="anime-poster">
+                    <img src="images/image.png" alt="Звездное дитя">
+                </div>
+                <div class="anime-info">
+                    <h1 class="anime-title">Звездное дитя</h1>
+                    
+                    <div class="anime-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Жанр:</span>
+                            <span class="detail-value">Драма, Сверхъестественное, Свинен</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Год выхода:</span>
+                            <span class="detail-value">2023</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Время серии:</span>
+                            <span class="detail-value">25 мин</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Рейтинг:</span>
+                            <span class="detail-value">9.7</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Статус:</span>
+                            <span class="detail-value">вышел</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Режиссер:</span>
+                            <span class="detail-value">Ака Акасака, Мэнгс Бохпри, Дани Танька</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Озвучка:</span>
+                            <span class="detail-value">AnLibra.TV, AnIDUB, Fumebub, AnBaza, Fronda Studio, Kazoku Project, AnStar, SHZA Project</span>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="watch-btn">Смотреть онлайн</button>
+                        <button class="favorite-btn">Добавить в избранное</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="description-section">
+                <h2 class="section-title">Описание сюжета</h2>
+                <p class="description-text">
+                    Маленькая девочка, которой было всего двенадцать лет, мечтала добиться такой же славы и успеха, как ее кумир Ай. Она даже воображала, что ее любимый доктор однажды женится на ней. К сожалению, ей так и не довелось увидеть исполнение своей мечты — она скончалась от неизлечимой болезни. Доктор был тронут ее словами и продолжал следить за карьерным ростом Ай. Однако в один прекрасный день менеджер кумира объявил, что она берет неожиданный перерыв, чем сильно удивил его. Но затем это случилось — Ай вместе со своим опекуном появилась в его больнице… и оказалось, что она беременна! Ай Хосино — талантливый шестнадцатилетний идол, которого любят многие поклонники, но не все, что блестит — золото. Гору Амемия — сельский гинеколог и страстный поклонник старпетки, поэтому, когда в его клинике появляется беременная версия его любимой знаменитости, он в шоке!
+                </p>
+            </div>
+
+            <div class="player-section">
+                <h2 class="section-title">Смотреть аниме Звездное дитя онлайн</h2>
+                
+                <div class="player-controls">
+                    <select class="control-select">
+                        <option>1 сезон</option>
+                    </select>
+                    <select class="control-select">
+                        <option>1 серия</option>
+                    </select>
+                    <button class="next-btn">Дальше ></button>
+                    <select class="control-select">
+                        <option>Озвучка</option>
+                    </select>
+                </div>
+
+                <div class="video-placeholder">
+                    Видеоплеер<br>(Здесь будет видео)
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

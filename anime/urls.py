@@ -16,9 +16,12 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from anime_app.views import AAA
+from anime_app.views import AAA, main2, main3, main4
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('Котоме', AAA)
+    path('Котоме', AAA),
+    path('2', main2),
+    path('вход', main3),
+    path('регистрация', main4)
 ]
